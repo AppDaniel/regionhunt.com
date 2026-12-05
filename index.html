@@ -253,15 +253,19 @@
   .cta .stores { justify-content: center; }
 
   footer .wrap {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding-block: 28px 36px;
-    font-size: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 32px;
+    padding-block: 40px 44px;
+    font-size: 15px;
     color: var(--slate);
   }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .foot-brand { display: grid; gap: 4px; align-content: start; }
+  .foot-brand .wordmark { font-size: 20px; color: var(--navy); }
+  footer nav { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  footer h2 { font-size: 15px; color: var(--navy); margin-bottom: 2px; }
+  footer nav a { text-decoration: none; overflow-wrap: anywhere; }
+  footer nav a:hover { color: var(--cobalt); text-decoration: underline; }
 
   @media (max-width: 960px) {
     .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -271,6 +275,8 @@
     .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 16px 56px; }
     .story { grid-template-columns: minmax(0, 1fr); }
     .sweden { max-width: 160px; justify-self: start; }
+    footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .foot-brand { grid-column: 1 / -1; }
   }
   @media (max-width: 520px) {
     .modes { grid-template-columns: minmax(0, 1fr); }
@@ -384,10 +390,20 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 AppDaniel, Sweden</span>
-    <nav>
-      <a href="https://appdaniel.se/privacy.html">Privacy policy</a>
-      <a href="https://appdaniel.se">appdaniel.se</a>
+    <div class="foot-brand">
+      <span class="wordmark">Region Hunt</span>
+      <span>Made in Sweden by AppDaniel</span>
+      <span>© 2026 Appdaniel Consulting AB</span>
+    </div>
+    <nav aria-label="Follow Region Hunt">
+      <h2>Follow</h2>
+      <a href="https://www.tiktok.com/@regionhunt">TikTok</a>
+      <a href="https://www.instagram.com/regionhunt/">Instagram</a>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <a href="mailto:regionhunt@appdaniel.se">regionhunt@appdaniel.se</a>
+      <a href="/privacy/">Privacy policy</a>
     </nav>
   </div>
 </footer>
